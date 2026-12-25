@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vellum — Instant Contract Review, Redlines &amp; Negotiation Studio</title>
+  <meta name="description" content="Vellum scans NDAs, MSAs, SaaS agreements, and employment offers in seconds. Get instant risk grades, plain-English summaries, live redline rewrites, custom playbooks, and client-ready PDF exports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <button type="button" class="brand" id="nav-brand-home" style="border:none;background:transparent;padding:0;" aria-label="Vellum Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 5l7 14 7-14"/>
+          </svg>
+        </span>
+        <span>Vellum</span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary">
+        <button type="button" class="nav-link active" data-route="landing" id="nav-home">Overview</button>
+        <button type="button" class="nav-link" data-route="studio" id="nav-studio">Studio App</button>
+        <a href="#features" class="nav-link scroll-link" data-scroll="features">Features</a>
+        <a href="#pricing" class="nav-link scroll-link" data-scroll="pricing">Pricing</a>
+        <a href="#faq" class="nav-link scroll-link" data-scroll="faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="currency-switch" role="group" aria-label="Currency">
+          <button type="button" class="currency-btn active" data-currency="USD">USD</button>
+          <button type="button" class="currency-btn" data-currency="INR">INR</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="nav-open-studio">Open Studio</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 1: MARKETING LANDING PAGE
+       ===================================================================== -->
+  <div id="view-landing">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Vellum Contract Intelligence</span>
+          <h1>Read less fine print. Close better deals.</h1>
+          <p class="lead">
+            The fast, modern contract studio for founders, freelancers, and growing teams. Scan any agreement in seconds, apply balanced redlines with one click, track renewals, and export client-ready briefs.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" data-route="studio" id="hero-launch-btn">Launch Vellum Studio</button>
+            <button type="button" class="btn btn-secondary" data-open-checkout="Pro" id="hero-trial-btn">Start 7-Day Free Trial</button>
+          </div>
+          <div class="hero-trust">
+            <span><span class="dot-emerald">&#10003;</span> No credit card needed for demo</span>
+            <span><span class="dot-emerald">&#10003;</span> Zero-retention privacy</span>
+            <span><span class="dot-emerald">&#10003;</span> Works globally (USD &amp; INR)</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Live contract grade preview">
+          <div class="hero-card-top">
+            <span>acme-retainer-msa.docx</span>
+            <span>Risk scan complete &middot; 0.14s</span>
+          </div>
+          <div class="hero-card-body">
+            <div class="hero-score-row">
+              <div class="hero-grade">
+                <div class="grade-circle risk-high">D</div>
+                <div>
+                  <strong style="display:block;font-size:17px;font-family:var(--font-display);">Negotiate First</strong>
+                  <span style="font-size:13px;color:var(--text-secondary);">3 high-risk clauses detected</span>
+                </div>
+              </div>
+              <span class="badge badge-high">Score 74 / 100</span>
+            </div>
+
+            <div class="mini-bars">
+              <div class="mini-bar-card">
+                <span>Liability</span>
+                <strong style="color:var(--rose);">High</strong>
+              </div>
+              <div class="mini-bar-card">
+                <span>IP Rights</span>
+                <strong style="color:var(--amber);">Flagged</strong>
+              </div>
+              <div class="mini-bar-card">
+                <span>Privacy</span>
+                <strong style="color:var(--emerald-dark);">Clear</strong>
+              </div>
+            </div>
+
+            <div class="hero-clause-list">
+              <div class="hero-clause">
+                <span>Unlimited Indemnification</span>
+                <span class="badge badge-high">High Risk</span>
+              </div>
+              <div class="hero-clause">
+                <span>IP Transfer Before Payment</span>
+                <span class="badge badge-high">High Risk</span>
+              </div>
+              <div class="hero-clause">
+                <span>60-Day Auto-Renewal Notice</span>
+                <span class="badge badge-med">Medium</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric">
+          <div class="metric-val" style="color:var(--emerald-dark);">12+</div>
+          <div class="metric-lbl">Built-in commercial risk engines</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" style="color:var(--sapphire);">5</div>
+          <div class="metric-lbl">Ready-to-test contract templates</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" style="color:var(--indigo);">&lt;15s</div>
+          <div class="metric-lbl">Average review &amp; redline turnaround</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" style="color:var(--text);">85%</div>
+          <div class="metric-lbl">Typical SaaS gross margin for owners</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">A-to-Z Platform Capabilities</span>
+          <h2>Everything inside one sharp, effortless workspace.</h2>
+          <p class="lead">Built as a complete digital subscription—not just a landing page. Open the Studio to test every feature live right now.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon ic-emerald">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Instant Risk Grading</h3>
+            <p>Calculates a 0–100 risk score, letter grade (A–F), and visual breakdown across Liability, IP, Payment, Renewal, Data, and Termination.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon ic-sapphire">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg>
+            </div>
+            <h3>One-Click Redline Editor</h3>
+            <p>Click <strong>Apply Redline</strong> on any flagged clause to insert safer counter-language straight into your draft and watch your risk score drop live.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon ic-amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+            </div>
+            <h3>Missing Clause Radar</h3>
+            <p>Automatically alerts you when key protections are absent—like late-payment fees, liability caps, kill fees, and mutual confidentiality.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon ic-rose">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3>Custom Playbook Rules</h3>
+            <p>Add your own company rules (e.g., “Flag Net 90” or “Flag Exclusivity”), toggle them on/off, and enforce them across every contract.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon ic-indigo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
+            <h3>Saved Contract Vault</h3>
+            <p>Store reviewed agreements locally with search, status tags (Needs Review / Negotiating / Approved), one-click reopen, and deletion.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon ic-dark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>Exports &amp; Negotiation Email</h3>
+            <p>Download your updated contract, print a clean PDF risk brief, or copy a polite negotiation email summarizing every requested edit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Clear Advantage</span>
+          <h2>Why customers upgrade from slow manual review.</h2>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Manual Reading</th>
+                <th>Outside Counsel</th>
+                <th class="col-vellum">Vellum Studio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Review turnaround</td>
+                <td>2–4 hours</td>
+                <td>3–5 business days</td>
+                <td class="col-vellum">Under 15 seconds</td>
+              </tr>
+              <tr>
+                <td>Cost per contract</td>
+                <td>Lost billable time</td>
+                <td>$400 – $1,800</td>
+                <td class="col-vellum">Flat monthly plan</td>
+              </tr>
+              <tr>
+                <td>Negotiation redline wording</td>
+                <td>Guesswork</td>
+                <td>Included after delay</td>
+                <td class="col-vellum">Instant one-click apply</td>
+              </tr>
+              <tr>
+                <td>Missing clause alerts</td>
+                <td>Easy to overlook</td>
+                <td>Manual checklist</td>
+                <td class="col-vellum">Automated radar</td>
+              </tr>
+              <tr>
+                <td>Client-ready email &amp; PDF brief</td>
+                <td>Write from scratch</td>
+                <td>Separate invoice</td>
+                <td class="col-vellum">Auto-generated</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Subscription Pricing</span>
+          <h2>Simple plans built for recurring revenue.</h2>
+          <p class="lead">Transparent global pricing with automatic USD &amp; INR conversion.</p>
+
+          <div class="billing-bar">
+            <span>Monthly</span>
+            <button type="button" class="switch" id="billing-switch" role="switch" aria-checked="true" aria-label="Toggle annual billing"></button>
+            <span><strong>Annual</strong></span>
+            <span class="badge badge-low">Save 20%</span>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan">
+            <div class="plan-head">
+              <h3>Starter</h3>
+            </div>
+            <p class="plan-desc">For solo freelancers, creators, and independent consultants.</p>
+            <div class="plan-price-row">
+              <span class="plan-price" data-plan="Starter">$19</span>
+              <span class="plan-period">/ month</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-full" data-open-checkout="Starter">Start Free Trial</button>
+            <ul class="plan-features">
+              <li><span class="chk">&#10003;</span><span>15 contract scans / month</span></li>
+              <li><span class="chk">&#10003;</span><span>Risk grade &amp; category breakdown</span></li>
+              <li><span class="chk">&#10003;</span><span>One-click redline rewrites</span></li>
+              <li><span class="chk">&#10003;</span><span>Negotiation email generator</span></li>
+              <li><span class="chk">&#10003;</span><span>PDF &amp; text exports</span></li>
+            </ul>
+          </article>
+
+          <article class="plan popular">
+            <div class="plan-head">
+              <h3>Pro</h3>
+              <span class="badge badge-low" style="background:rgba(16,163,127,0.2);color:#6EE7B7;">Most Popular</span>
+            </div>
+            <p class="plan-desc">For startups, agencies, and B2B teams closing deals weekly.</p>
+            <div class="plan-price-row">
+              <span class="plan-price" data-plan="Pro">$39</span>
+              <span class="plan-period">/ month</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" data-open-checkout="Pro">Start Free Trial</button>
+            <ul class="plan-features">
+              <li><span class="chk">&#10003;</span><span>Unlimited scans &amp; live redlines</span></li>
+              <li><span class="chk">&#10003;</span><span>Custom Playbook Rules engine</span></li>
+              <li><span class="chk">&#10003;</span><span>Missing Clause Radar</span></li>
+              <li><span class="chk">&#10003;</span><span>Unlimited Saved Contract Vault</span></li>
+              <li><span class="chk">&#10003;</span><span>5 team seats &amp; shared briefs</span></li>
+            </ul>
+          </article>
+
+          <article class="plan">
+            <div class="plan-head">
+              <h3>Scale</h3>
+            </div>
+            <p class="plan-desc">For legal ops, SaaS vendors, and multi-office enterprises.</p>
+            <div class="plan-price-row">
+              <span class="plan-price" data-plan="Scale">$99</span>
+              <span class="plan-period">/ month</span>
+            </div>
+            <button type="button" class="btn btn-dark btn-full" data-open-checkout="Scale">Start Free Trial</button>
+            <ul class="plan-features">
+              <li><span class="chk">&#10003;</span><span>Everything in Pro + 25 seats</span></li>
+              <li><span class="chk">&#10003;</span><span>White-label executive reports</span></li>
+              <li><span class="chk">&#10003;</span><span>API &amp; Slack/CRM webhooks</span></li>
+              <li><span class="chk">&#10003;</span><span>SSO &amp; role-based approvals</span></li>
+              <li><span class="chk">&#10003;</span><span>Dedicated onboarding SLA</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Customer Proof</span>
+          <h2>Fast enough for sales. Sharp enough for founders.</h2>
+        </div>
+
+        <div class="quotes-grid">
+          <figure class="quote">
+            <blockquote>“Vellum spotted an uncapped indemnity clause in a client retainer within seconds. I clicked Apply Redline, exported the email, and got approved the same day.”</blockquote>
+            <figcaption><strong>Arjun Mehta</strong><span>Founder, PixelCraft Labs</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>“The UI feels cleaner than tools ten times the price. Our team uses the custom playbook rules on every vendor NDA before it reaches legal.”</blockquote>
+            <figcaption><strong>Maya Patel</strong><span>Head of Operations, Northstar AI</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>“Paying hourly counsel for routine freelance MSAs never made sense. Vellum pays for its annual subscription on the very first contract.”</blockquote>
+            <figcaption><strong>Daniel Brooks</strong><span>Product Design Consultant</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions before you launch or subscribe.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>Does every feature work right now?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">Yes. Click <strong>Open Studio</strong> to upload or paste contracts, run live risk scoring, apply one-click redlines, inspect diffs, add custom playbook rules, save documents to your Vault, export reports, and generate negotiation emails. All state persists in your browser via <code>localStorage</code>.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>How do I accept real subscription payments?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">Connect the checkout modal to <strong>Stripe Billing</strong> (global USD cards/Apple Pay) or <strong>Razorpay Subscriptions</strong> (India INR / UPI AutoPay). Both offer free developer accounts with zero monthly fees.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Is Vellum legal advice?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">No. Vellum accelerates commercial contract screening and redline drafting. For high-value M&amp;A, litigation, or regulated transactions, always consult a licensed attorney.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Step into Vellum Studio and test it live.</h2>
+            <p>Load any template or upload your own text file—see your risk grade, redlines, and negotiation email instantly.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-route="studio" id="final-cta-btn">Open Vellum Studio</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 2: VELLUM STUDIO (FULL INTERACTIVE SAAS APP)
+       ===================================================================== -->
+  <section id="view-studio" class="studio-wrap" hidden>
+    <div class="container studio-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="side-nav" role="tablist" aria-label="Studio workspace navigation">
+          <button type="button" class="side-btn active" data-pane="analyzer">
+            <span>Analyzer &amp; Redlines</span>
+          </button>
+          <button type="button" class="side-btn" data-pane="vault">
+            <span>Contract Vault</span>
+            <span class="badge badge-info" id="vault-count">0</span>
+          </button>
+          <button type="button" class="side-btn" data-pane="playbooks">
+            <span>Custom Playbooks</span>
+            <span class="badge badge-indigo" id="rules-count">0</span>
+          </button>
+          <button type="button" class="side-btn" data-pane="billing">
+            <span>Subscription</span>
+          </button>
+        </div>
+
+        <div class="usage-box">
+          <strong id="sidebar-plan-label">Pro Trial Active</strong>
+          <div class="usage-meta"><span id="scans-used">0</span> scans completed this session</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="usage-fill" style="width:12%;"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-xs btn-full" data-open-checkout="Pro">Manage Plan</button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="studio-main">
+        <!-- PANE: Analyzer -->
+        <div id="pane-analyzer">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:26px;">Contract Analyzer</h2>
+                <p style="margin:4px 0 0;font-size:14px;color:var(--text-secondary);">Paste text, upload a file, or select a template to run a full risk scan and apply live redlines.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <label class="btn btn-secondary btn-sm file-label" for="file-upload">
+                  Upload .txt / .md
+                  <input type="file" id="file-upload" accept=".txt,.md,.csv,.json" hidden />
+                </label>
+                <button type="button" class="btn btn-dark btn-sm" id="save-vault-btn">Save to Vault</button>
+              </div>
+            </div>
+
+            <div class="sample-pills" role="group" aria-label="Sample contract templates">
+              <button type="button" class="pill-btn active" data-sample="msa">Freelance MSA</button>
+              <button type="button" class="pill-btn" data-sample="nda">Mutual NDA</button>
+              <button type="button" class="pill-btn" data-sample="saas">SaaS Vendor</button>
+              <button type="button" class="pill-btn" data-sample="offer">Employment Offer</button>
+              <button type="button" class="pill-btn" data-sample="mou">Partnership MOU</button>
+            </div>
+
+            <div class="analyzer-grid">
+              <!-- Input Column -->
+              <div>
+                <div class="input-row">
+                  <input type="text" id="doc-title" class="field-input" value="Acme Retainer MSA v4" placeholder="Contract title..." aria-label="Contract title" />
+                  <select id="doc-status" class="field-select" style="width:auto;" aria-label="Review status">
+                    <option value="Needs Review">Needs Review</option>
+                    <option value="Negotiating">Negotiating</option>
+                    <option value="Approved">Approved</option>
+                  </select>
+                </div>
+
+                <textarea id="contract-editor" class="contract-editor" placeholder="Paste your contract clauses here..."></textarea>
+
+                <div class="editor-footer">
+                  <span style="font-size:12.5px;color:var(--text-muted);font-family:var(--font-mono);" id="editor-stats">0 words &middot; 0 chars</span>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn btn-ghost btn-sm" id="clear-editor-btn">Clear</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="run-scan-btn">Analyze Contract</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Output Column -->
+              <div>
+                <div class="output-tabs" role="tablist">
+                  <button type="button" class="tab-btn active" data-out="report">Risk Report</button>
+                  <button type="button" class="tab-btn" data-out="diff">Redline Diff</button>
+                  <button type="button" class="tab-btn" data-out="summary">Plain Summary</button>
+                  <button type="button" class="tab-btn" data-out="email">Negotiation Email</button>
+                </div>
+
+                <div id="out-report"></div>
+                <div id="out-diff" hidden></div>
+                <div id="out-summary" hidden></div>
+                <div id="out-email" hidden></div>
+
+                <div class="export-bar">
+                  <button type="button" class="btn btn-secondary btn-xs" id="export-txt-btn">Download Redlined .txt</button>
+                  <button type="button" class="btn btn-secondary btn-xs" id="export-pdf-btn">Print / Save PDF Report</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="copy-email-quick-btn">Copy Negotiation Email</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE: Vault -->
+        <div id="pane-vault" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:26px;">Contract Vault</h2>
+                <p style="margin:4px 0 0;font-size:14px;color:var(--text-secondary);">All saved analyses persist privately in your browser.</p>
+              </div>
+              <input type="search" id="vault-search" class="field-input" style="max-width:240px;" placeholder="Search contracts..." />
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="vault-table">
+                <thead>
+                  <tr>
+                    <th>Contract</th>
+                    <th>Risk Score</th>
+                    <th>Status</th>
+                    <th>Updated</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="vault-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE: Custom Playbooks -->
+        <div id="pane-playbooks" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:26px;">Custom Playbook Rules</h2>
+                <p style="margin:4px 0 0;font-size:14px;color:var(--text-secondary);">Create your own keyword alerts. Every enabled rule runs automatically inside the Analyzer.</p>
+              </div>
+            </div>
+
+            <form id="rule-form" class="rule-form">
+              <input type="text" id="rule-name" class="field-input" placeholder="Rule title (e.g., No Exclusivity)" required />
+              <input type="text" id="rule-keyword" class="field-input" placeholder="Trigger phrase (e.g., exclusive basis)" required />
+              <select id="rule-severity" class="field-select">
+                <option value="high">High Risk</option>
+                <option value="med" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm">Add Rule</button>
+            </form>
+
+            <div id="rules-list"></div>
+          </div>
+        </div>
+
+        <!-- PANE: Subscription & Account -->
+        <div id="pane-billing" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:26px;">Subscription &amp; Billing</h2>
+                <p style="margin:4px 0 0;font-size:14px;color:var(--text-secondary);">Manage your plan, currency, and payment gateway readiness.</p>
+              </div>
+              <div class="currency-switch">
+                <button type="button" class="currency-btn active" data-currency="USD">USD</button>
+                <button type="button" class="currency-btn" data-currency="INR">INR</button>
+              </div>
+            </div>
+
+            <div class="pricing-grid">
+              <article class="plan">
+                <div class="plan-head"><h3>Starter</h3></div>
+                <div class="plan-price-row"><span class="plan-price" data-plan="Starter">$19</span><span class="plan-period">/mo</span></div>
+                <button type="button" class="btn btn-secondary btn-full" data-open-checkout="Starter">Select Starter</button>
+              </article>
+              <article class="plan popular">
+                <div class="plan-head"><h3>Pro</h3><span class="badge badge-low" style="background:rgba(16,163,127,0.2);color:#6EE7B7;">Current Demo</span></div>
+                <div class="plan-price-row"><span class="plan-price" data-plan="Pro">$39</span><span class="plan-period">/mo</span></div>
+                <button type="button" class="btn btn-primary btn-full" data-open-checkout="Pro">Upgrade / Checkout</button>
+              </article>
+              <article class="plan">
+                <div class="plan-head"><h3>Scale</h3></div>
+                <div class="plan-price-row"><span class="plan-price" data-plan="Scale">$99</span><span class="plan-period">/mo</span></div>
+                <button type="button" class="btn btn-dark btn-full" data-open-checkout="Scale">Select Scale</button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand" style="font-size:18px;">
+        <span class="brand-mark" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 14 7-14"/></svg>
+        </span>
+        <span>Vellum</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features" class="scroll-link" data-scroll="features">Features</a>
+        <a href="#pricing" class="scroll-link" data-scroll="pricing">Pricing</a>
+        <a href="#faq" class="scroll-link" data-scroll="faq">FAQ</a>
+        <button type="button" style="border:none;background:transparent;padding:0;cursor:pointer;color:inherit;" data-route="studio">Open Studio</button>
+      </div>
+      <span>&copy; 2026 Vellum. Built for fast, clear agreements.</span>
+    </div>
+  </footer>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+
+      <div id="checkout-form-view">
+        <span class="eyebrow" style="margin-bottom:6px;">Start 7-Day Free Trial</span>
+        <h3 id="checkout-title" style="font-size:26px;">Subscribe to Vellum</h3>
+        <div class="modal-plan-summary">
+          <div>
+            <strong id="modal-plan-name">Pro Plan</strong>
+            <div style="font-size:12.5px;color:var(--text-muted);" id="modal-plan-cadence">Billed annually &middot; Cancel anytime</div>
+          </div>
+          <div style="font-family:var(--font-display);font-size:26px;font-weight:800;" id="modal-plan-price">$39/mo</div>
+        </div>
+        <form id="checkout-form">
+          <div class="field">
+            <label for="buyer-name">Full Name</label>
+            <input type="text" id="buyer-name" class="field-input" required placeholder="Rohan Sharma" />
+          </div>
+          <div class="field">
+            <label for="buyer-email">Work Email</label>
+            <input type="email" id="buyer-email" class="field-input" required placeholder="rohan@company.com" />
+          </div>
+          <div class="field">
+            <label for="buyer-gateway">Payment Method</label>
+            <select id="buyer-gateway" class="field-select">
+              <option value="Stripe Billing (Card / Apple Pay)">Stripe Billing — Card / Apple Pay (Global)</option>
+              <option value="Razorpay Subscriptions (UPI AutoPay)">Razorpay — UPI AutoPay / Card (India)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Activate Free Trial</button>
+          <p style="font-size:12px;color:var(--text-muted);text-align:center;margin:10px 0 0;">Demo checkout — attach Stripe or Razorpay keys to collect live recurring payments.</p>
+        </form>
+      </div>
+
+      <div id="checkout-success-view" hidden style="text-align:center;padding:12px 0;">
+        <div class="grade-circle" style="margin:0 auto 14px;">&#10003;</div>
+        <h3 style="font-size:26px;margin-bottom:8px;">Welcome to Vellum!</h3>
+        <p style="font-size:14.5px;color:var(--text-secondary);margin:0 0 20px;" id="checkout-success-msg"></p>
+        <button type="button" class="btn btn-primary btn-full" id="checkout-open-studio-btn">Go to Vellum Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
